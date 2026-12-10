@@ -1,0 +1,12 @@
+{
+  "name": "ronaltech-central",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RonalTech con almacenamiento central para múltiples dispositivos",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.10.0"
+  }
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consulta tu Reparación — TechFix Pro</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #00D4FF; --accent: #7B2FFF; --bg: #060B18; --surface: #0D1525;
+      --text: #E8ECF4; --muted: #8892A4; --border: rgba(255,255,255,0.06);
+      --success: #00E676; --warning: #FFB300; --info: #448AFF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; }
+    .bg-effects { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 30% 40%, rgba(0,212,255,0.06) 0%, transparent 50%), radial-gradient(ellipse at 70% 60%, rgba(123,47,255,0.06) 0%, transparent 50%); }
+    .container { position: relative; max-width: 520px; width: 100%; }
+    .logo-area { text-align: center; margin-bottom: 2rem; }
+    .logo-area img { width: min(100%, 330px); height: auto; border-radius: 0; margin-bottom: 0.75rem; }
+    .logo-area h1 { font-size: 1.4rem; background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .logo-area p { color: var(--muted); font-size: 0.85rem; margin-top: 0.25rem; }
+    .search-box { background: rgba(13,21,37,0.7); backdrop-filter: blur(16px); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; }
+    .search-box h2 { font-size: 1.1rem; margin-bottom: 1rem; }
+    .input-row { display: flex; gap: 0.5rem; }
+    .input-row input { flex: 1; padding: 0.75rem 1rem; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 10px; color: var(--text); font-family: inherit; font-size: 0.9rem; outline: none; transition: 0.2s; }
+    .input-row input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(0,212,255,0.2); }
+    .input-row button { padding: 0.75rem 1.5rem; background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; border: none; border-radius: 10px; font-weight: 600; cursor: pointer; font-family: inherit; transition: 0.3s; }
+    .input-row button:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,212,255,0.3); }
+    .result { margin-top: 1.5rem; display: none; }
+    .result.show { display: block; animation: fadeUp 0.4s ease; }
+    .result-card { background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
+    .result-card h3 { font-size: 0.95rem; color: var(--primary); margin-bottom: 1rem; }
+    .info-row { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+    .info-row .label { color: var(--muted); }
+    .stepper { display: flex; margin: 1.25rem 0 0.5rem; gap: 0; }
+    .st { flex: 1; display: flex; flex-direction: column; align-items: center; position: relative; }
+    .st-dot { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 600; color: var(--muted); z-index: 1; background: var(--bg); transition: 0.3s; }
+    .st.done .st-dot { border-color: var(--success); background: var(--success); color: #fff; }
+    .st.now .st-dot { border-color: var(--primary); background: rgba(0,212,255,0.15); color: var(--primary); box-shadow: 0 0 12px rgba(0,212,255,0.4); }
+    .st-lbl { font-size: 0.6rem; color: var(--muted); margin-top: 0.3rem; text-align: center; }
+    .st.done .st-lbl { color: var(--success); }
+    .st.now .st-lbl { color: var(--primary); }
+    .st-line { position: absolute; top: 14px; left: 50%; width: 100%; height: 2px; background: var(--border); }
+    .st:last-child .st-line { display: none; }
+    .st.done .st-line { background: var(--success); }
+    .error-msg { color: #FF5252; font-size: 0.85rem; margin-top: 1rem; text-align: center; display: none; }
+    .error-msg.show { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <div class="bg-effects"></div>
+  <div class="container">
+    <div class="logo-area">
+      <img src="assets/logo-ronaltech.png" alt="RonalTech — Servicio Técnico Especializado" onerror="this.style.display='none'">
+      <h1>TechFix Pro</h1>
+      <p>Consulta el estado de tu reparación</p>
+    </div>
+    <div class="search-box">
+      <h2>Ingresa tu número de orden</h2>
+      <div class="input-row">
+        <input type="text" id="order-input" placeholder="Ej: ORD-2026-00001" onkeydown="if(event.key==='Enter')searchOrder()">
+        <button onclick="searchOrder()">Buscar</button>
+      </div>
+      <p class="error-msg" id="error-msg">Orden no encontrada. Verifica el número e intenta de nuevo.</p>
+      <div class="result" id="result"></div>
+    </div>
+  </div>
+
+  <script>
+    function getOrders() {
+      try { return JSON.parse(localStorage.getItem('tfp_orders') || '[]'); }
+      catch { return []; }
+    }
+
+    function searchOrder() {
+      const id = document.getElementById('order-input').value.trim().toUpperCase();
+      const err = document.getElementById('error-msg');
+      const res = document.getElementById('result');
+      err.classList.remove('show');
+      res.classList.remove('show');
+
+      if (!id) return;
+
+      const order = getOrders().find(o => o.id === id);
+      if (!order) { err.classList.add('show'); return; }
+
+      const statusMap = { received: 'Recibido', diagnosis: 'En Diagnóstico', repairing: 'En Reparación', ready: 'Listo para Entrega', delivered: 'Entregado', cancelled: 'Cancelado' };
+      const statuses = ['received', 'diagnosis', 'repairing', 'ready', 'delivered'];
+      const ci = statuses.indexOf(order.status);
+
+      const fmt = (d) => d ? new Date(d).toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' }) : '—';
+
+      res.innerHTML = `
+        <div class="result-card">
+          <h3>Orden: ${order.id}</h3>
+          <div class="stepper">
+            ${statuses.map((s, i) => `
+              <div class="st ${i < ci ? 'done' : i === ci ? 'now' : ''}">
+                <div class="st-dot">${i < ci ? '✓' : i + 1}</div>
+                <div class="st-lbl">${statusMap[s]}</div>
+                ${i < statuses.length - 1 ? '<div class="st-line"></div>' : ''}
+              </div>`).join('')}
+          </div>
+          <div class="info-row"><span class="label">Dispositivo</span><span>${order.brand} ${order.model}</span></div>
+          <div class="info-row"><span class="label">Tipo</span><span>${order.deviceType}</span></div>
+          <div class="info-row"><span class="label">Estado Actual</span><span style="color:var(--primary);font-weight:600">${statusMap[order.status] || order.status}</span></div>
+          <div class="info-row"><span class="label">Técnico</span><span>${order.technician || 'Por asignar'}</span></div>
+          <div class="info-row"><span class="label">Fecha de Recepción</span><span>${fmt(order.createdAt)}</span></div>
+          <div class="info-row"><span class="label">Entrega Estimada</span><span>${fmt(order.estimatedDelivery)}</span></div>
+        </div>`;
+      res.classList.add('show');
+    }
+  </script>
+</body>
+</html>

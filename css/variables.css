@@ -1,0 +1,111 @@
+/* ===== RONALTECH DESIGN TOKENS ===== */
+:root {
+  /* Primary Colors - Electric Cyan/Teal */
+  --primary: #00E5FF;
+  --primary-dark: #00B8D4;
+  --primary-light: #18FFFF;
+  --primary-glow: rgba(0, 229, 255, 0.3);
+  --primary-rgb: 0, 229, 255;
+
+  /* Accent - Electric Purple */
+  --accent: #7C4DFF;
+  --accent-light: #B388FF;
+  --accent-dark: #651FFF;
+  --accent-glow: rgba(124, 77, 255, 0.3);
+
+  /* Secondary Accent - Neon Lime */
+  --neon: #76FF03;
+  --neon-glow: rgba(118, 255, 3, 0.2);
+
+  /* Status Colors */
+  --success: #00E676;
+  --success-glow: rgba(0, 230, 118, 0.2);
+  --warning: #FFAB00;
+  --warning-glow: rgba(255, 171, 0, 0.2);
+  --danger: #FF5252;
+  --danger-glow: rgba(255, 82, 82, 0.2);
+  --info: #448AFF;
+  --info-glow: rgba(68, 138, 255, 0.2);
+
+  /* Dark Theme - Background */
+  --bg-base: #050A15;
+  --bg-surface: #0A1628;
+  --bg-card: rgba(10, 22, 40, 0.75);
+  --bg-elevated: rgba(15, 28, 52, 0.85);
+  --bg-glass: rgba(10, 22, 40, 0.55);
+  --bg-sidebar: rgba(5, 12, 25, 0.97);
+  --bg-input: rgba(255, 255, 255, 0.03);
+
+  /* Dark Theme - Text */
+  --text-primary: #E8EDF5;
+  --text-secondary: #8A95A9;
+  --text-muted: #4A5568;
+  --text-accent: var(--primary);
+
+  /* Borders */
+  --border-color: rgba(255, 255, 255, 0.06);
+  --border-glow: rgba(0, 229, 255, 0.2);
+  --border-hover: rgba(0, 229, 255, 0.3);
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.55);
+  --shadow-glow: 0 0 25px var(--primary-glow);
+  --shadow-accent-glow: 0 0 25px var(--accent-glow);
+
+  /* Layout */
+  --sidebar-width: 270px;
+  --sidebar-collapsed: 76px;
+  --header-height: 68px;
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-spring: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Glass */
+  --glass-bg: rgba(10, 22, 40, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-blur: blur(20px);
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, var(--primary), var(--accent));
+  --gradient-success: linear-gradient(135deg, #00E676, #00B0FF);
+  --gradient-danger: linear-gradient(135deg, #FF5252, #FF1744);
+  --gradient-bg: linear-gradient(135deg, #050A15 0%, #0A1628 50%, #0D1B36 100%);
+  --gradient-card: linear-gradient(135deg, rgba(10,22,40,0.8), rgba(15,28,52,0.6));
+}
+
+/* ===== LIGHT THEME ===== */
+[data-theme="light"] {
+  --bg-base: #F0F2F5;
+  --bg-surface: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.85);
+  --bg-elevated: rgba(255, 255, 255, 0.95);
+  --bg-glass: rgba(255, 255, 255, 0.7);
+  --bg-sidebar: rgba(255, 255, 255, 0.97);
+  --bg-input: rgba(0, 0, 0, 0.04);
+
+  --text-primary: #1A202C;
+  --text-secondary: #4A5568;
+  --text-muted: #A0AEC0;
+
+  --border-color: rgba(0, 0, 0, 0.08);
+  --border-glow: rgba(0, 229, 255, 0.25);
+  --glass-border: rgba(0, 0, 0, 0.06);
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.16);
+
+  --gradient-bg: linear-gradient(135deg, #F0F2F5 0%, #E8ECF2 50%, #F5F7FA 100%);
+  --gradient-card: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(248,250,252,0.8));
+}
